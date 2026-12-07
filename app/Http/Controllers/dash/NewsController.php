@@ -35,7 +35,7 @@ class NewsController extends Controller
         $filePath = null;
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $fileName = time() . '_' . $file->getClientOriginalName(); // Generate unique file name
+            $fileName = time() . '_' . \App\Support\UploadName::filename($file, \App\Support\UploadName::DOCUMENTS); // Generate unique file name
             $file->move(public_path('attestments'), $fileName); // Save to public/attestments
             $filePath = 'attestments/' . $fileName; // Save relative path for database
         }
@@ -74,7 +74,7 @@ class NewsController extends Controller
         $filePath = null;
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $fileName = time() . '_' . $file->getClientOriginalName(); // Generate unique file name
+            $fileName = time() . '_' . \App\Support\UploadName::filename($file, \App\Support\UploadName::DOCUMENTS); // Generate unique file name
             $file->move(public_path('attestments'), $fileName); // Save to public/attestments
             $filePath = 'attestments/' . $fileName; // Save relative path for database
         }

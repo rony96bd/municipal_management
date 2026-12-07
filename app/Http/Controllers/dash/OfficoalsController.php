@@ -56,7 +56,7 @@ class OfficoalsController extends Controller
         $imagePath = null;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, \App\Support\UploadName::IMAGES);
 
             // Generate the file name using the unique page_url
             $imageName = time() . '-' . $pageUrl . '.' . $ext;
@@ -133,7 +133,7 @@ class OfficoalsController extends Controller
         $imagePath = $official->image; // Keep the current image if no new one is uploaded
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, \App\Support\UploadName::IMAGES);
 
             // Generate the new filename with a timestamp and the page_url
             $imageName = time() . '-' . $id . '.' . $ext;

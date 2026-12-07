@@ -55,7 +55,7 @@ class GalleryController extends Controller
                     continue;
                 }
                 // Extract file extension
-                $extension = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+                $extension = \App\Support\UploadName::extension($image, ['jpeg', 'png', 'jpg', 'webp']);
 
                 // Construct a new image name (e.g., uploads-id-1.jpg, uploads-id-2.png, etc.)
                 $filename = "uploads-{$page->id}-{$imageCounter}.{$extension}";

@@ -96,7 +96,7 @@ class SidebarController extends Controller
 
             // Get the uploaded image
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, ['jpeg', 'png', 'jpg', 'gif', 'svg', 'webp']);
             $imageName = 'sidebar-image-' . $sidebar->id . '.' . $ext;
             $targetPath = public_path('uploads/sidebar/' . $imageName);
 

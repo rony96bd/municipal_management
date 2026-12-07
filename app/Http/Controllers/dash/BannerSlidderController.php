@@ -33,7 +33,7 @@ class BannerSlidderController extends Controller
         // Handle image upload if present
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, ['jpeg', 'png', 'jpg', 'webp']);
             $imageName = time() . '.' . $ext;
             $targetPath = public_path('images/slidders/' . $imageName);
 

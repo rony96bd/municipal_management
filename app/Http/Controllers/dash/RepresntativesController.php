@@ -46,7 +46,7 @@ class RepresntativesController extends Controller
         $imagePath = null;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, \App\Support\UploadName::IMAGES);
             $fileName = 'rep_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
             $targetDir = storage_path('app/public/images/stuffs');
             $targetPath = $targetDir . DIRECTORY_SEPARATOR . $fileName;
@@ -131,7 +131,7 @@ class RepresntativesController extends Controller
         $imagePath = null;
         if ($request->hasFile('image')) {
             $image = $request->file('image');
-            $ext = strtolower($image->getClientOriginalExtension() ?: 'jpg');
+            $ext = \App\Support\UploadName::extension($image, \App\Support\UploadName::IMAGES);
             $fileName = 'rep_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
             $targetDir = storage_path('app/public/images/stuffs');
             $targetPath = $targetDir . DIRECTORY_SEPARATOR . $fileName;

@@ -48,7 +48,7 @@ class PageController extends Controller
 
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+            $ext = \App\Support\UploadName::extension($file, [...\App\Support\UploadName::DOCUMENTS, 'jpg', 'jpeg', 'png', 'webp']);
             $fileName = time() . '_' . Str::random(10) . '.' . $ext;
             $destDir = \App\Services\ImageOptimizer::publicUploadRoot('pages');
             if (!is_dir($destDir)) {
@@ -93,7 +93,7 @@ class PageController extends Controller
         $oldFilePath = null;
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+            $ext = \App\Support\UploadName::extension($file, [...\App\Support\UploadName::DOCUMENTS, 'jpg', 'jpeg', 'png', 'webp']);
             $fileName = time() . '_' . Str::random(10) . '.' . $ext;
             $destDir = \App\Services\ImageOptimizer::publicUploadRoot('pages');
             if (!is_dir($destDir)) {

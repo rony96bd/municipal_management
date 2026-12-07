@@ -43,7 +43,7 @@ class PostController extends Controller
         $attachmentPath = null;
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
-            $fileName = time() . '_' . $file->getClientOriginalName();
+            $fileName = time() . '_' . \App\Support\UploadName::filename($file, ['pdf']);
             $targetDir = $this->publicUploadPath('attestments');
             $file->move($targetDir, $fileName);
             $attachmentPath = 'attestments/' . $fileName;
@@ -71,7 +71,7 @@ class PostController extends Controller
                 if (!$image->isValid()) {
                     continue;
                 }
-                $fileName = time() . '_' . $image->getClientOriginalName();
+                $fileName = time() . '_' . \App\Support\UploadName::filename($image, \App\Support\UploadName::IMAGES);
                 $targetDir = $this->publicUploadPath('uploads/posts');
                 $targetPath = $targetDir . DIRECTORY_SEPARATOR . $fileName;
                 $optimizer->optimizeUploadedFile($image, $targetPath);
@@ -126,7 +126,7 @@ class PostController extends Controller
         // নতুন অ্যাটাচমেন্ট (PDF) দিলে আপডেট করি
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
-            $fileName = time() . '_' . $file->getClientOriginalName();
+            $fileName = time() . '_' . \App\Support\UploadName::filename($file, ['pdf']);
             $targetDir = $this->publicUploadPath('attestments');
             $file->move($targetDir, $fileName);
             $post->attachment_path = 'attestments/' . $fileName;
@@ -147,7 +147,7 @@ class PostController extends Controller
                 if (!$image->isValid()) {
                     continue;
                 }
-                $fileName = time() . '_' . $image->getClientOriginalName();
+                $fileName = time() . '_' . \App\Support\UploadName::filename($image, \App\Support\UploadName::IMAGES);
                 $targetDir = $this->publicUploadPath('uploads/posts');
                 $targetPath = $targetDir . DIRECTORY_SEPARATOR . $fileName;
                 $optimizer->optimizeUploadedFile($image, $targetPath);

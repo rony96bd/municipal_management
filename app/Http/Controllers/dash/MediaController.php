@@ -24,7 +24,7 @@ class MediaController extends Controller
 
         $file = $request->file('file');
         $timestamp = now()->format('YmdHis') . '_' . bin2hex(random_bytes(4));
-        $ext = strtolower($file->getClientOriginalExtension());
+        $ext = \App\Support\UploadName::extension($file, ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx']);
         $fileName = $timestamp . '.' . $ext;
         $destPath = public_path('uploads/media/' . $fileName);
 

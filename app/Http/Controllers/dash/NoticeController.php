@@ -40,7 +40,7 @@ class NoticeController extends Controller
         // Handle file upload if present
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+            $ext = \App\Support\UploadName::extension($file, \App\Support\UploadName::DOCUMENTS);
             $fileName = time() . '_' . Str::random(10) . '.' . $ext;
             $file->move(public_path('attestments'), $fileName);
             $official->file_path = 'attestments/' . $fileName;
@@ -74,7 +74,7 @@ class NoticeController extends Controller
         $oldFilePath = null;
         if ($request->hasFile('file_upload')) {
             $file = $request->file('file_upload');
-            $ext = strtolower($file->getClientOriginalExtension() ?: 'bin');
+            $ext = \App\Support\UploadName::extension($file, \App\Support\UploadName::DOCUMENTS);
             $fileName = time() . '_' . Str::random(10) . '.' . $ext;
             $file->move(public_path('attestments'), $fileName);
 

@@ -53,7 +53,7 @@ class SiteSettingsController extends Controller
                 File::delete(public_path($settings->site_logo));
             }
             $logo = $request->file('site_logo');
-            $logoExt = strtolower($logo->getClientOriginalExtension() ?: 'png');
+            $logoExt = \App\Support\UploadName::extension($logo, ['jpeg', 'png', 'jpg', 'webp']);
             $logoName = 'site_logo_' . time() . '.' . $logoExt;
             $targetPath = public_path('images/site-settings/' . $logoName);
             $optimizer->optimizeUploadedFile($logo, $targetPath);
@@ -67,7 +67,7 @@ class SiteSettingsController extends Controller
                 File::delete(public_path($settings->site_banner));
             }
             $banner = $request->file('site_banner');
-            $bannerExt = strtolower($banner->getClientOriginalExtension() ?: 'jpg');
+            $bannerExt = \App\Support\UploadName::extension($banner, ['jpeg', 'png', 'jpg', 'webp']);
             $bannerName = 'site_banner_' . time() . '.' . $bannerExt;
             $targetPath = public_path('images/site-settings/' . $bannerName);
             $optimizer->optimizeUploadedFile($banner, $targetPath);
